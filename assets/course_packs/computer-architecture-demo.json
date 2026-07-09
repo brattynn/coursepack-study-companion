@@ -1,0 +1,998 @@
+{
+  "id": "computer-architecture-demo",
+  "title": "Computer Architecture Study Companion",
+  "description": "A structured study companion covering the core arc of an undergraduate computer architecture course: foundations and performance, instruction sets and number representation, computer arithmetic, processor design and pipelining, and memory hierarchy.",
+  "targetCompletionDate": "2026-08-15",
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Chapter 1: Foundations of Computing",
+      "orderIndex": 1,
+      "summary": "How computers represent information in binary, how the software and hardware layers fit together, and how we measure whether one computer is actually faster than another.",
+      "topics": [
+        {
+          "id": "binary-number-systems",
+          "title": "Binary Number Systems",
+          "summary": "Binary is a base-2 number system used by computers to represent every kind of data and instruction as sequences of 0s and 1s.",
+          "keyConcepts": [
+            "Base-2 place value (powers of 2)",
+            "Bits and bytes",
+            "Binary-to-decimal conversion",
+            "Decimal-to-binary conversion",
+            "Hexadecimal as compact binary shorthand"
+          ],
+          "commonMistakes": [
+            "Reading binary digits the way you'd read decimal digits instead of summing powers of 2",
+            "Forgetting that each binary place value doubles the one before it"
+          ],
+          "importantVocabulary": ["bit", "byte", "base", "place value", "hexadecimal"],
+          "sourceReference": "Unit 2 - Below Your Program",
+          "estimatedStudyMinutes": 20,
+          "questions": [
+            {
+              "id": "q-binary-001",
+              "chapterId": "chapter-1",
+              "topicId": "binary-number-systems",
+              "question": "What base is the binary number system?",
+              "choices": ["Base 2", "Base 8", "Base 10", "Base 16"],
+              "correctAnswer": "Base 2",
+              "explanation": "Binary is base 2 because it represents every value using only two digits: 0 and 1.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 2 - Below Your Program"
+            },
+            {
+              "id": "q-binary-002",
+              "chapterId": "chapter-1",
+              "topicId": "binary-number-systems",
+              "question": "What is the decimal value of the binary number 1011?",
+              "choices": ["9", "11", "13", "15"],
+              "correctAnswer": "11",
+              "explanation": "1011 in binary is (1x8) + (0x4) + (1x2) + (1x1) = 8 + 0 + 2 + 1 = 11.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 2 - Below Your Program"
+            },
+            {
+              "id": "q-binary-003",
+              "chapterId": "chapter-1",
+              "topicId": "binary-number-systems",
+              "question": "Why is hexadecimal commonly used alongside binary in computing?",
+              "choices": [
+                "It is a compact, human-readable shorthand for groups of binary digits",
+                "Computers natively compute in hexadecimal instead of binary",
+                "It replaced binary as the standard machine representation",
+                "It is required for negative numbers"
+              ],
+              "correctAnswer": "It is a compact, human-readable shorthand for groups of binary digits",
+              "explanation": "Each hex digit maps cleanly to 4 binary digits, making long binary strings much easier for humans to read and write.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 2 - Below Your Program"
+            }
+          ]
+        },
+        {
+          "id": "layers-of-a-computer-system",
+          "title": "Layers of a Computer System",
+          "summary": "A computer system is built from stacked layers, from application software down through the operating system, compiler, assembler, and finally the physical hardware that executes instructions.",
+          "keyConcepts": [
+            "Systems software vs. application software",
+            "Compiler: high-level language to assembly",
+            "Assembler: assembly to machine code",
+            "The five classic hardware components",
+            "Abstraction as a design principle"
+          ],
+          "commonMistakes": [
+            "Confusing what a compiler does versus what an assembler does",
+            "Assuming only desktops and laptops count as 'computers', overlooking embedded systems"
+          ],
+          "importantVocabulary": ["operating system", "compiler", "assembler", "abstraction", "embedded computer"],
+          "sourceReference": "Unit 2 - Below Your Program",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-layers-001",
+              "chapterId": "chapter-1",
+              "topicId": "layers-of-a-computer-system",
+              "question": "What does a compiler do?",
+              "choices": [
+                "Translates a high-level language program into assembly language",
+                "Translates assembly language into machine code",
+                "Loads a finished program into memory for execution",
+                "Manages hardware resources like memory and I/O devices"
+              ],
+              "correctAnswer": "Translates a high-level language program into assembly language",
+              "explanation": "A compiler sits between the programmer's high-level code and the assembler, producing assembly language as its output.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 2 - Below Your Program"
+            },
+            {
+              "id": "q-layers-002",
+              "chapterId": "chapter-1",
+              "topicId": "layers-of-a-computer-system",
+              "question": "Which of these is one of the five classic components of a computer?",
+              "choices": ["Datapath", "Compiler", "Operating system", "Assembler"],
+              "correctAnswer": "Datapath",
+              "explanation": "The five classic hardware components are input, output, memory, datapath, and control. The others listed are software layers, not hardware.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 2 - Under the Covers"
+            },
+            {
+              "id": "q-layers-003",
+              "chapterId": "chapter-1",
+              "topicId": "layers-of-a-computer-system",
+              "question": "Which of the following is an example of an embedded computer?",
+              "choices": ["A thermostat's control system", "A cloud data center server", "A laptop", "A desktop workstation"],
+              "correctAnswer": "A thermostat's control system",
+              "explanation": "Embedded computers are purpose-built systems inside everyday devices like thermostats, cars, and appliances, distinct from general-purpose PCs and servers.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 2 - Introduction"
+            }
+          ]
+        },
+        {
+          "id": "measuring-computer-performance",
+          "title": "Measuring Computer Performance",
+          "summary": "Performance can be measured in different ways, and the CPU performance equation ties together instruction count, cycles per instruction, and clock rate to explain why a single number rarely tells the whole story.",
+          "keyConcepts": [
+            "Response time vs. throughput",
+            "CPU execution time",
+            "Clock rate and clock cycles",
+            "Cycles per instruction (CPI)",
+            "The CPU performance equation"
+          ],
+          "commonMistakes": [
+            "Assuming a higher clock rate always means better real-world performance",
+            "Improving one factor (like clock rate) while ignoring how it affects CPI or instruction count"
+          ],
+          "importantVocabulary": ["throughput", "response time", "clock rate", "CPI", "instruction count"],
+          "sourceReference": "Unit 2 - Performance",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-perf-001",
+              "chapterId": "chapter-1",
+              "topicId": "measuring-computer-performance",
+              "question": "Which three factors make up the CPU performance equation?",
+              "choices": [
+                "Instruction count, CPI, and clock cycle time",
+                "Clock rate, RAM size, and cache size",
+                "Instruction count, RAM size, and bus width",
+                "CPI, throughput, and response time"
+              ],
+              "correctAnswer": "Instruction count, CPI, and clock cycle time",
+              "explanation": "CPU execution time equals instruction count multiplied by cycles per instruction multiplied by clock cycle time.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 2 - Performance"
+            },
+            {
+              "id": "q-perf-002",
+              "chapterId": "chapter-1",
+              "topicId": "measuring-computer-performance",
+              "question": "A single-user workstation cares most about which performance measure?",
+              "choices": ["Response time", "Throughput", "Bisection bandwidth", "MIPS alone"],
+              "correctAnswer": "Response time",
+              "explanation": "An individual user waiting on a task generally cares about how quickly that task finishes, which is response time, not aggregate throughput.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 2 - Performance"
+            },
+            {
+              "id": "q-perf-003",
+              "chapterId": "chapter-1",
+              "topicId": "measuring-computer-performance",
+              "question": "Why is MIPS (millions of instructions per second) considered an unreliable way to compare two different computers?",
+              "choices": [
+                "It ignores differences in instruction sets and varies by program",
+                "It only measures memory bandwidth",
+                "It cannot be calculated for modern processors",
+                "It always overstates performance for RISC processors"
+              ],
+              "correctAnswer": "It ignores differences in instruction sets and varies by program",
+              "explanation": "MIPS treats all instructions as equal work, so it can be misleading when comparing machines with different instruction sets or when running different programs.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 2 - Fallacies and Pitfalls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "title": "Chapter 2: Instructions and Number Representation",
+      "orderIndex": 2,
+      "summary": "How instruction sets are built from a small, regular set of operations, how signed numbers are represented in two's complement, and how procedures use the stack to call and return safely.",
+      "topics": [
+        {
+          "id": "instruction-set-basics",
+          "title": "Instruction Set Basics and Registers",
+          "summary": "Instruction sets favor a small number of simple, regular instructions operating on a limited set of fast on-chip registers, following the design principle that smaller is faster.",
+          "keyConcepts": [
+            "Registers as fast temporary storage",
+            "Fixed-operand instruction formats",
+            "Load and store (data transfer) instructions",
+            "Word vs. doubleword operand sizes",
+            "'Smaller is faster' and 'simplicity favors regularity' design principles"
+          ],
+          "commonMistakes": [
+            "Assuming instructions can operate directly on values sitting in main memory without loading them into registers first",
+            "Treating registers as unlimited in number, like memory addresses"
+          ],
+          "importantVocabulary": ["register", "operand", "load", "store", "base address"],
+          "sourceReference": "Unit 3 - Instructions: Language of the Computer",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-isa-001",
+              "chapterId": "chapter-2",
+              "topicId": "instruction-set-basics",
+              "question": "Why do instruction sets rely heavily on a small set of registers rather than operating directly on memory?",
+              "choices": [
+                "Registers are much faster to access than main memory",
+                "Registers can store unlimited amounts of data",
+                "Memory cannot hold numeric values",
+                "Registers are required for compiling source code"
+              ],
+              "correctAnswer": "Registers are much faster to access than main memory",
+              "explanation": "Registers sit directly on the processor chip, making them dramatically faster to read and write than memory, which is the basis of the 'smaller is faster' design principle.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-isa-002",
+              "chapterId": "chapter-2",
+              "topicId": "instruction-set-basics",
+              "question": "What is the purpose of a load instruction?",
+              "choices": [
+                "To copy a value from memory into a register",
+                "To copy a value from a register into memory",
+                "To add two registers together",
+                "To branch to a different instruction"
+              ],
+              "correctAnswer": "To copy a value from memory into a register",
+              "explanation": "Load instructions move data from memory into a register so the processor can operate on it; store instructions do the reverse.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-isa-003",
+              "chapterId": "chapter-2",
+              "topicId": "instruction-set-basics",
+              "question": "In a doubleword-addressed array, how many bytes apart are consecutive elements?",
+              "choices": ["8 bytes", "1 byte", "2 bytes", "4 bytes"],
+              "correctAnswer": "8 bytes",
+              "explanation": "A doubleword is 8 bytes, so consecutive array elements stored as doublewords sit 8 bytes apart in memory, not 1 byte apart.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            }
+          ]
+        },
+        {
+          "id": "twos-complement-and-overflow",
+          "title": "Two's Complement and Overflow",
+          "summary": "Two's complement is the standard way computers represent signed integers, and understanding it explains how negative numbers are stored and when arithmetic overflow can occur.",
+          "keyConcepts": [
+            "Sign bit and most significant bit",
+            "Two's complement encoding of negative numbers",
+            "Why two's complement replaced sign-and-magnitude",
+            "Overflow in addition and subtraction",
+            "Unsigned vs. signed interpretation of the same bits"
+          ],
+          "commonMistakes": [
+            "Assuming sign-and-magnitude is the standard signed representation used in hardware",
+            "Believing overflow can happen when adding two operands with different signs"
+          ],
+          "importantVocabulary": ["two's complement", "sign bit", "overflow", "unsigned", "most significant bit"],
+          "sourceReference": "Unit 3 - Instructions: Language of the Computer",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-twoscomp-001",
+              "chapterId": "chapter-2",
+              "topicId": "twos-complement-and-overflow",
+              "question": "Which signed number representation is used by modern computer hardware?",
+              "choices": ["Two's complement", "Sign-and-magnitude", "One's complement", "Excess notation only"],
+              "correctAnswer": "Two's complement",
+              "explanation": "Two's complement became the standard because it allows addition and subtraction circuits to work the same way regardless of sign, unlike sign-and-magnitude.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-twoscomp-002",
+              "chapterId": "chapter-2",
+              "topicId": "twos-complement-and-overflow",
+              "question": "Under two's complement addition, when can overflow occur?",
+              "choices": [
+                "Only when both operands share the same sign",
+                "Only when the operands have different signs",
+                "Whenever either operand is negative",
+                "Overflow cannot occur in two's complement"
+              ],
+              "correctAnswer": "Only when both operands share the same sign",
+              "explanation": "If two operands have the same sign but the result's sign flips, that is a sure sign of overflow. Operands with different signs can never overflow when added.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-twoscomp-003",
+              "chapterId": "chapter-2",
+              "topicId": "twos-complement-and-overflow",
+              "question": "In an 8-bit two's complement number, what does a leading 1 in the most significant bit indicate?",
+              "choices": ["The number is negative", "The number is even", "The number is zero", "The number is unsigned"],
+              "correctAnswer": "The number is negative",
+              "explanation": "In two's complement, the most significant bit acts as the sign bit: 1 indicates a negative value, 0 indicates a non-negative value.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            }
+          ]
+        },
+        {
+          "id": "control-flow-and-procedures",
+          "title": "Control Flow and Procedure Calls",
+          "summary": "Branch instructions implement conditionals and loops, while procedure calls add a calling convention and a runtime stack so functions can call each other safely, including when calls are nested.",
+          "keyConcepts": [
+            "Conditional vs. unconditional branches",
+            "Loops built from branch instructions and labels",
+            "Caller and callee argument/return-value conventions",
+            "The runtime stack and stack pointer",
+            "Saving and restoring registers across nested calls"
+          ],
+          "commonMistakes": [
+            "Confusing which branch variant fires on which condition when translating an if/else",
+            "Returning a pointer to a local variable whose stack memory is reclaimed once the procedure returns"
+          ],
+          "importantVocabulary": ["branch", "label", "stack pointer", "link register", "calling convention"],
+          "sourceReference": "Unit 3 - Instructions: Language of the Computer",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-control-001",
+              "chapterId": "chapter-2",
+              "topicId": "control-flow-and-procedures",
+              "question": "What is the role of the stack in a procedure call?",
+              "choices": [
+                "It stores saved registers and local data so nested calls don't overwrite the caller's state",
+                "It stores the compiled machine code for every procedure",
+                "It replaces the need for a link register entirely",
+                "It only stores global variables"
+              ],
+              "correctAnswer": "It stores saved registers and local data so nested calls don't overwrite the caller's state",
+              "explanation": "The stack lets each procedure call preserve its own space for saved registers and locals, which is essential once calls are nested inside each other.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-control-002",
+              "chapterId": "chapter-2",
+              "topicId": "control-flow-and-procedures",
+              "question": "Why is returning a pointer to a local (stack-allocated) variable considered a common pitfall?",
+              "choices": [
+                "The memory may be reclaimed and overwritten once the procedure returns",
+                "Local variables cannot be pointed to at all",
+                "It causes a compile-time error in every language",
+                "It always causes an immediate overflow"
+              ],
+              "correctAnswer": "The memory may be reclaimed and overwritten once the procedure returns",
+              "explanation": "Once a procedure returns, its stack space is considered free for reuse, so a pointer into that space can end up referencing invalid or overwritten data.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            },
+            {
+              "id": "q-control-003",
+              "chapterId": "chapter-2",
+              "topicId": "control-flow-and-procedures",
+              "question": "What is the general purpose of a conditional branch instruction?",
+              "choices": [
+                "To jump to a different instruction only if a condition is true",
+                "To always jump to a fixed instruction regardless of condition",
+                "To call a procedure and save the return address",
+                "To load a value from memory into a register"
+              ],
+              "correctAnswer": "To jump to a different instruction only if a condition is true",
+              "explanation": "Conditional branches are the building block for if/else statements and loops, changing the flow of execution only when their condition holds.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 3 - Instructions: Language of the Computer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-3",
+      "title": "Chapter 3: Computer Arithmetic",
+      "orderIndex": 3,
+      "summary": "How hardware performs integer multiplication and division, how floating-point numbers approximate real numbers, and how SIMD instructions speed up arithmetic across many data elements at once.",
+      "topics": [
+        {
+          "id": "integer-multiplication-and-division",
+          "title": "Integer Multiplication and Division",
+          "summary": "Multiplication builds a product from partial products using shift-and-add logic, while division produces a quotient and remainder, with signed division requiring extra care around sign rules.",
+          "keyConcepts": [
+            "Multiplicand, multiplier, and product",
+            "Shift-and-add multiplication",
+            "Dividend, divisor, quotient, and remainder",
+            "Signed division sign rules",
+            "Shift as a multiply/divide shortcut for powers of two"
+          ],
+          "commonMistakes": [
+            "Assuming a right shift is always equivalent to integer division by a power of two for signed numbers",
+            "Forgetting that integer division truncates rather than rounds"
+          ],
+          "importantVocabulary": ["multiplicand", "quotient", "remainder", "partial product", "shift-and-add"],
+          "sourceReference": "Unit 5 - Arithmetic for Computers",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-muldiv-001",
+              "chapterId": "chapter-3",
+              "topicId": "integer-multiplication-and-division",
+              "question": "What does shift-and-add multiplication build a product from?",
+              "choices": ["A series of partial products", "A single division step", "A lookup table of products", "The sign bits of both operands only"],
+              "correctAnswer": "A series of partial products",
+              "explanation": "Shift-and-add multiplication accumulates a product by shifting the multiplicand and conditionally adding it, one bit of the multiplier at a time.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-muldiv-002",
+              "chapterId": "chapter-3",
+              "topicId": "integer-multiplication-and-division",
+              "question": "For a signed (two's complement) number, why isn't a right shift always the same as dividing by a power of two?",
+              "choices": [
+                "A plain right shift doesn't sign-extend, unless an arithmetic shift is used",
+                "Right shifts only work on unsigned numbers at all",
+                "Division by powers of two is impossible in hardware",
+                "Right shifts always round up instead of down"
+              ],
+              "correctAnswer": "A plain right shift doesn't sign-extend, unless an arithmetic shift is used",
+              "explanation": "An arithmetic right shift preserves the sign bit while shifting, which is required to correctly divide a negative two's complement number by a power of two.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-muldiv-003",
+              "chapterId": "chapter-3",
+              "topicId": "integer-multiplication-and-division",
+              "question": "In the expression 17 / 5 using integer division, what is the quotient and remainder?",
+              "choices": ["Quotient 3, remainder 2", "Quotient 3, remainder 5", "Quotient 4, remainder 1", "Quotient 2, remainder 7"],
+              "correctAnswer": "Quotient 3, remainder 2",
+              "explanation": "5 goes into 17 three whole times (15), leaving a remainder of 2.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            }
+          ]
+        },
+        {
+          "id": "floating-point-representation",
+          "title": "Floating-Point Representation (IEEE 754)",
+          "summary": "Floating-point numbers approximate real numbers using a sign, a biased exponent, and a significand, following the IEEE 754 standard, and floating-point addition is not associative the way integer addition is.",
+          "keyConcepts": [
+            "Sign, exponent, and significand fields",
+            "Normalized scientific notation in binary",
+            "Biased exponent encoding",
+            "Single vs. double precision",
+            "Guard, round, and sticky bits used for rounding"
+          ],
+          "commonMistakes": [
+            "Assuming floating-point addition is associative the way integer addition is",
+            "Believing floating-point precision issues are only a theoretical concern with no real-world impact"
+          ],
+          "importantVocabulary": ["significand", "exponent", "IEEE 754", "normalized form", "rounding"],
+          "sourceReference": "Unit 5 - Arithmetic for Computers",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-float-001",
+              "chapterId": "chapter-3",
+              "topicId": "floating-point-representation",
+              "question": "Which three fields make up an IEEE 754 floating-point number?",
+              "choices": ["Sign, exponent, and significand", "Sign, mantissa, and remainder", "Base, offset, and quotient", "Tag, index, and offset"],
+              "correctAnswer": "Sign, exponent, and significand",
+              "explanation": "IEEE 754 encodes a floating-point value as a sign bit, a biased exponent field, and a significand (fraction) field.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-float-002",
+              "chapterId": "chapter-3",
+              "topicId": "floating-point-representation",
+              "question": "Why is floating-point addition described as non-associative?",
+              "choices": [
+                "Because limited precision means the grouping/order of operations can change the result",
+                "Because floating-point numbers cannot be added more than twice in a row",
+                "Because addition is undefined for negative floating-point numbers",
+                "Because IEEE 754 forbids adding two normalized numbers"
+              ],
+              "correctAnswer": "Because limited precision means the grouping/order of operations can change the result",
+              "explanation": "Rounding at each step means (a+b)+c can produce a slightly different result than a+(b+c), unlike exact integer addition.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-float-003",
+              "chapterId": "chapter-3",
+              "topicId": "floating-point-representation",
+              "question": "What real-world incident is commonly cited to show that floating-point precision issues have serious practical consequences?",
+              "choices": [
+                "The 1994 Intel Pentium FDIV bug",
+                "The Y2K bug",
+                "The Ariane 5 rocket launch failure",
+                "The Therac-25 radiation overdose incidents"
+              ],
+              "correctAnswer": "The 1994 Intel Pentium FDIV bug",
+              "explanation": "A flawed lookup table in early Pentium chips caused rare but real floating-point division errors, costing Intel hundreds of millions of dollars in replacements.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            }
+          ]
+        },
+        {
+          "id": "subword-parallelism-simd",
+          "title": "Subword Parallelism (SIMD)",
+          "summary": "SIMD (single instruction, multiple data) lets one instruction operate on several packed data elements at once, using wide registers to speed up arithmetic-heavy workloads.",
+          "keyConcepts": [
+            "SIMD vs. scalar operations",
+            "Packed data in wide registers",
+            "x86 SSE/AVX and ARM vector extensions",
+            "Data-level parallelism",
+            "Speedup from vectorized arithmetic"
+          ],
+          "commonMistakes": [
+            "Assuming SIMD is the same thing as running instructions on multiple separate cores",
+            "Assuming any loop can be vectorized without restructuring the code"
+          ],
+          "importantVocabulary": ["SIMD", "vector register", "packed operation", "AVX", "data-level parallelism"],
+          "sourceReference": "Unit 5 - Arithmetic for Computers",
+          "estimatedStudyMinutes": 20,
+          "questions": [
+            {
+              "id": "q-simd-001",
+              "chapterId": "chapter-3",
+              "topicId": "subword-parallelism-simd",
+              "question": "What does SIMD stand for?",
+              "choices": [
+                "Single Instruction, Multiple Data",
+                "Simple Instruction, Multiple Devices",
+                "Sequential Instruction, Multiple Data",
+                "Single Instruction, Multiple Drivers"
+              ],
+              "correctAnswer": "Single Instruction, Multiple Data",
+              "explanation": "SIMD instructions apply the same operation to multiple data elements packed into a single wide register at the same time.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-simd-002",
+              "chapterId": "chapter-3",
+              "topicId": "subword-parallelism-simd",
+              "question": "SIMD-style speedups are an example of which kind of parallelism?",
+              "choices": ["Data-level parallelism", "Instruction-level parallelism only", "Request-level parallelism", "Thread-level parallelism only"],
+              "correctAnswer": "Data-level parallelism",
+              "explanation": "SIMD exploits data-level parallelism by applying one operation across many data elements simultaneously, rather than splitting work across independent execution units.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            },
+            {
+              "id": "q-simd-003",
+              "chapterId": "chapter-3",
+              "topicId": "subword-parallelism-simd",
+              "question": "Which of these is an example of a real-world x86 SIMD instruction set extension?",
+              "choices": ["AVX", "DRAM", "TLB", "ALU"],
+              "correctAnswer": "AVX",
+              "explanation": "AVX (Advanced Vector Extensions), along with SSE, are x86 instruction set extensions that provide wide SIMD registers for packed arithmetic.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 5 - Arithmetic for Computers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-4",
+      "title": "Chapter 4: Processor Design and Pipelining",
+      "orderIndex": 4,
+      "summary": "How a single-cycle datapath and control unit execute instructions, why pipelining overlaps instruction execution to boost throughput, and how data and control hazards are detected and resolved.",
+      "topics": [
+        {
+          "id": "single-cycle-datapath-and-control",
+          "title": "Single-Cycle Datapath and Control",
+          "summary": "A single-cycle datapath wires together the program counter, register file, ALU, and memory, while the control unit decodes each instruction's opcode into the signals that drive those components.",
+          "keyConcepts": [
+            "Program counter (PC)",
+            "Register file read/write ports",
+            "ALU operation control",
+            "Multiplexors as data selectors",
+            "Opcode decoding into control signals"
+          ],
+          "commonMistakes": [
+            "Assuming control signals are the same for every instruction type",
+            "Overlooking that a single-cycle design must be as long as its slowest instruction"
+          ],
+          "importantVocabulary": ["datapath", "control unit", "multiplexor", "opcode", "ALU control"],
+          "sourceReference": "Unit 6 - The Processor",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-datapath-001",
+              "chapterId": "chapter-4",
+              "topicId": "single-cycle-datapath-and-control",
+              "question": "What is the role of the control unit in a single-cycle processor?",
+              "choices": [
+                "It decodes the opcode and generates the control signals that drive the datapath",
+                "It stores the program's data values",
+                "It performs arithmetic directly instead of the ALU",
+                "It only manages memory addresses"
+              ],
+              "correctAnswer": "It decodes the opcode and generates the control signals that drive the datapath",
+              "explanation": "The control unit reads the instruction's opcode and produces the signals (like RegWrite or MemRead) that tell the datapath's components how to behave for that instruction.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-datapath-002",
+              "chapterId": "chapter-4",
+              "topicId": "single-cycle-datapath-and-control",
+              "question": "Why must a single-cycle design's clock cycle be as long as its slowest instruction?",
+              "choices": [
+                "Because every instruction must complete fully within one clock cycle",
+                "Because the ALU only works on even-numbered cycles",
+                "Because registers can only be read once per program",
+                "Because control signals are generated after execution finishes"
+              ],
+              "correctAnswer": "Because every instruction must complete fully within one clock cycle",
+              "explanation": "In a single-cycle design, every instruction takes exactly one clock cycle, so the cycle time is set by the slowest possible instruction, wasting time on faster ones.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-datapath-003",
+              "chapterId": "chapter-4",
+              "topicId": "single-cycle-datapath-and-control",
+              "question": "What is the purpose of a multiplexor in a datapath?",
+              "choices": [
+                "To select between multiple input signals based on a control input",
+                "To permanently store the program counter",
+                "To perform floating-point division",
+                "To translate assembly into machine code"
+              ],
+              "correctAnswer": "To select between multiple input signals based on a control input",
+              "explanation": "A multiplexor is a data selector: it routes one of several possible input values through to its output based on a control signal.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 6 - The Processor"
+            }
+          ]
+        },
+        {
+          "id": "pipelining-fundamentals",
+          "title": "Pipelining Fundamentals",
+          "summary": "Pipelining overlaps the execution of multiple instructions across stages, improving instruction throughput even though any single instruction's latency does not shrink.",
+          "keyConcepts": [
+            "Pipeline stages (IF, ID, EX, MEM, WB)",
+            "Throughput vs. latency",
+            "Pipeline fill and drain",
+            "Speedup bounded by the number of stages",
+            "Structural hazards"
+          ],
+          "commonMistakes": [
+            "Believing pipelining is simple to implement correctly, when real designs have shipped with subtle bugs",
+            "Assuming pipelining speedup scales without limit as more stages are added"
+          ],
+          "importantVocabulary": ["pipeline stage", "throughput", "latency", "structural hazard", "pipeline register"],
+          "sourceReference": "Unit 6 - The Processor",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-pipeline-001",
+              "chapterId": "chapter-4",
+              "topicId": "pipelining-fundamentals",
+              "question": "What does pipelining primarily improve?",
+              "choices": ["Instruction throughput", "The latency of a single instruction", "The size of the register file", "The clock rate limit of the ALU"],
+              "correctAnswer": "Instruction throughput",
+              "explanation": "Pipelining overlaps multiple instructions in different stages at once, increasing how many instructions complete per unit time, even though each instruction's own latency is unchanged.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-pipeline-002",
+              "chapterId": "chapter-4",
+              "topicId": "pipelining-fundamentals",
+              "question": "What is a structural hazard?",
+              "choices": [
+                "A conflict where two instructions need the same hardware resource at the same time",
+                "An error in the program's source code",
+                "A branch that is never taken",
+                "A register that has not been initialized"
+              ],
+              "correctAnswer": "A conflict where two instructions need the same hardware resource at the same time",
+              "explanation": "Structural hazards occur when the pipeline hardware itself cannot support the combination of operations that overlapping instructions require simultaneously.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-pipeline-003",
+              "chapterId": "chapter-4",
+              "topicId": "pipelining-fundamentals",
+              "question": "Why is 'pipelining is easy to implement correctly' considered a fallacy?",
+              "choices": [
+                "Even carefully reviewed textbook pipeline designs have shipped with hidden bugs",
+                "Pipelining has never been implemented in real hardware",
+                "Pipelining removes the need for a control unit entirely",
+                "Pipelining only works in single-cycle processors"
+              ],
+              "correctAnswer": "Even carefully reviewed textbook pipeline designs have shipped with hidden bugs",
+              "explanation": "Hazard detection and correct forwarding/stalling logic are subtle enough that even expert-reviewed designs have contained bugs, showing pipelining is harder to get right than it first appears.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 6 - The Processor"
+            }
+          ]
+        },
+        {
+          "id": "data-and-control-hazards",
+          "title": "Data and Control Hazards",
+          "summary": "Data hazards occur when an instruction needs a value that hasn't been produced yet, while control hazards occur when the outcome of a branch isn't known until later in the pipeline; both are resolved with forwarding, stalling, or prediction.",
+          "keyConcepts": [
+            "Data hazards and forwarding (bypassing)",
+            "Load-use hazards and stalling",
+            "Control hazards from branches",
+            "Predict-not-taken and pipeline flushing",
+            "Misprediction penalty"
+          ],
+          "commonMistakes": [
+            "Assuming a branch's outcome is known immediately at fetch time",
+            "Assuming all data dependencies are hazards, even ones that flow forward through the pipeline safely"
+          ],
+          "importantVocabulary": ["forwarding", "stall", "load-use hazard", "branch prediction", "flush"],
+          "sourceReference": "Unit 6 - The Processor",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-hazard-001",
+              "chapterId": "chapter-4",
+              "topicId": "data-and-control-hazards",
+              "question": "What technique lets a pipeline resolve most data hazards without stalling?",
+              "choices": ["Forwarding (bypassing)", "Predict-not-taken", "Increasing the clock rate", "Adding more registers to the ISA"],
+              "correctAnswer": "Forwarding (bypassing)",
+              "explanation": "Forwarding routes a result directly from a later pipeline stage back to an earlier one that needs it, avoiding the need to wait for the value to be written back to the register file first.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-hazard-002",
+              "chapterId": "chapter-4",
+              "topicId": "data-and-control-hazards",
+              "question": "What causes a load-use hazard?",
+              "choices": [
+                "An instruction needs a value from a load that hasn't finished fetching from memory yet",
+                "Two instructions both write to the program counter",
+                "A branch target is outside the valid address range",
+                "The ALU receives two immediate values at once"
+              ],
+              "correctAnswer": "An instruction needs a value from a load that hasn't finished fetching from memory yet",
+              "explanation": "Because a load's result isn't available until the memory stage, an immediately following instruction that needs that value must stall for one cycle even with forwarding.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 6 - The Processor"
+            },
+            {
+              "id": "q-hazard-003",
+              "chapterId": "chapter-4",
+              "topicId": "data-and-control-hazards",
+              "question": "What must happen when a branch is mispredicted in a pipelined processor?",
+              "choices": [
+                "The incorrectly fetched instructions must be flushed from the pipeline",
+                "The clock rate must be permanently reduced",
+                "The register file must be reset to zero",
+                "The program must be recompiled"
+              ],
+              "correctAnswer": "The incorrectly fetched instructions must be flushed from the pipeline",
+              "explanation": "When a branch prediction turns out wrong, any instructions fetched down the wrong path have to be discarded (flushed) and the correct path fetched instead, at a performance cost called the misprediction penalty.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 6 - The Processor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-5",
+      "title": "Chapter 5: Memory Hierarchy and Virtual Memory",
+      "orderIndex": 5,
+      "summary": "How locality of reference motivates a hierarchy of caches, how cache performance is measured and improved, and how virtual memory uses page tables and TLBs to give every program the illusion of its own private memory.",
+      "topics": [
+        {
+          "id": "locality-and-cache-basics",
+          "title": "Locality and Cache Basics",
+          "summary": "Caches exploit temporal and spatial locality to keep frequently and recently used data close to the processor, dramatically reducing average memory access time.",
+          "keyConcepts": [
+            "Temporal locality",
+            "Spatial locality",
+            "Cache blocks (lines)",
+            "Hit rate, miss rate, hit time, miss penalty",
+            "Direct-mapped cache organization"
+          ],
+          "commonMistakes": [
+            "Assuming instructions or data can only exhibit one type of locality, not both",
+            "Forgetting to account for block size when computing which cache block an address maps to"
+          ],
+          "importantVocabulary": ["temporal locality", "spatial locality", "cache block", "hit rate", "miss penalty"],
+          "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy",
+          "estimatedStudyMinutes": 25,
+          "questions": [
+            {
+              "id": "q-locality-001",
+              "chapterId": "chapter-5",
+              "topicId": "locality-and-cache-basics",
+              "question": "What is temporal locality?",
+              "choices": [
+                "The tendency to access recently used data again soon",
+                "The tendency to access data stored at nearby addresses",
+                "The physical distance between the cache and main memory",
+                "The time it takes to complete a cache miss"
+              ],
+              "correctAnswer": "The tendency to access recently used data again soon",
+              "explanation": "Temporal locality means that if a piece of data was accessed recently, it's likely to be accessed again in the near future, which is why caching recently used values pays off.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-locality-002",
+              "chapterId": "chapter-5",
+              "topicId": "locality-and-cache-basics",
+              "question": "Can program instructions exhibit spatial locality?",
+              "choices": [
+                "Yes, since instructions are typically executed sequentially from nearby addresses",
+                "No, only data values can exhibit spatial locality",
+                "No, instructions never repeat in memory",
+                "Yes, but only in single-cycle processors"
+              ],
+              "correctAnswer": "Yes, since instructions are typically executed sequentially from nearby addresses",
+              "explanation": "Instructions are usually fetched from consecutive memory addresses as a program executes in order, which is a textbook example of spatial locality.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-locality-003",
+              "chapterId": "chapter-5",
+              "topicId": "locality-and-cache-basics",
+              "question": "Why might a combined instruction/data cache have a slightly better hit rate but still lose to split caches overall?",
+              "choices": [
+                "Split caches double the available memory bandwidth by allowing simultaneous access",
+                "Combined caches cannot store instructions at all",
+                "Split caches always have a larger total size",
+                "Combined caches are more expensive to build"
+              ],
+              "correctAnswer": "Split caches double the available memory bandwidth by allowing simultaneous access",
+              "explanation": "Even though a combined cache can have a marginally better hit rate, splitting instruction and data caches lets the processor fetch an instruction and access data in the same cycle, which usually wins overall.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            }
+          ]
+        },
+        {
+          "id": "measuring-cache-performance",
+          "title": "Measuring and Improving Cache Performance",
+          "summary": "Average memory access time combines hit time and miss penalty, and associativity is a key lever for reducing conflict misses and improving cache performance.",
+          "keyConcepts": [
+            "Average memory access time (AMAT)",
+            "Direct-mapped vs. set-associative vs. fully associative",
+            "The three C's: compulsory, capacity, and conflict misses",
+            "Multilevel caches",
+            "CPI with memory stalls"
+          ],
+          "commonMistakes": [
+            "Assuming a faster processor automatically yields proportionally faster overall performance if the memory system doesn't also improve",
+            "Mixing up which type of miss (compulsory, capacity, or conflict) a given scenario represents"
+          ],
+          "importantVocabulary": ["AMAT", "associativity", "conflict miss", "capacity miss", "multilevel cache"],
+          "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-cacheperf-001",
+              "chapterId": "chapter-5",
+              "topicId": "measuring-cache-performance",
+              "question": "What does average memory access time (AMAT) combine?",
+              "choices": ["Hit time and miss penalty (weighted by miss rate)", "Clock rate and instruction count", "CPI and throughput", "Cache size and block size only"],
+              "correctAnswer": "Hit time and miss penalty (weighted by miss rate)",
+              "explanation": "AMAT = hit time + (miss rate x miss penalty), capturing the average cost of a memory access across both hits and misses.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-cacheperf-002",
+              "chapterId": "chapter-5",
+              "topicId": "measuring-cache-performance",
+              "question": "A miss that occurs because a cache block was evicted to make room for another block, then later needed again, is an example of which kind of miss?",
+              "choices": ["Conflict miss (or capacity miss, depending on cache size)", "Compulsory miss", "Structural miss", "Control miss"],
+              "correctAnswer": "Conflict miss (or capacity miss, depending on cache size)",
+              "explanation": "If the eviction happened because the cache doesn't have enough space overall, it's a capacity miss; if it happened due to limited associativity even though the cache has room elsewhere, it's a conflict miss.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-cacheperf-003",
+              "chapterId": "chapter-5",
+              "topicId": "measuring-cache-performance",
+              "question": "What is a compulsory miss?",
+              "choices": [
+                "A miss that occurs the very first time a block is accessed, since it was never in the cache",
+                "A miss caused by two blocks mapping to the same cache location",
+                "A miss caused by the cache being too small to hold the working set",
+                "A miss that only happens in fully associative caches"
+              ],
+              "correctAnswer": "A miss that occurs the very first time a block is accessed, since it was never in the cache",
+              "explanation": "Compulsory misses (sometimes called cold misses) are unavoidable on a block's first reference, since it could not have already been cached.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            }
+          ]
+        },
+        {
+          "id": "virtual-memory-and-tlbs",
+          "title": "Virtual Memory and TLBs",
+          "summary": "Virtual memory gives each program the illusion of its own large private address space using page tables to translate virtual addresses to physical ones, while a translation-lookaside buffer (TLB) caches recent translations to keep this fast.",
+          "keyConcepts": [
+            "Virtual vs. physical addresses",
+            "Pages and page tables",
+            "Page faults",
+            "Translation-lookaside buffer (TLB)",
+            "Memory protection between programs"
+          ],
+          "commonMistakes": [
+            "Confusing a TLB miss (cheap, translation reloaded) with a true page fault (expensive, page not in memory at all)",
+            "Assuming virtual memory is only about extending available memory, ignoring its role in protection"
+          ],
+          "importantVocabulary": ["page table", "page fault", "TLB", "virtual address", "physical address"],
+          "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy",
+          "estimatedStudyMinutes": 30,
+          "questions": [
+            {
+              "id": "q-vm-001",
+              "chapterId": "chapter-5",
+              "topicId": "virtual-memory-and-tlbs",
+              "question": "What is the difference between a TLB miss and a page fault?",
+              "choices": [
+                "A TLB miss means the translation isn't cached but the page is in memory; a page fault means the page isn't in memory at all",
+                "They are two names for the exact same event",
+                "A page fault is always cheaper to handle than a TLB miss",
+                "A TLB miss only happens when a program first starts"
+              ],
+              "correctAnswer": "A TLB miss means the translation isn't cached but the page is in memory; a page fault means the page isn't in memory at all",
+              "explanation": "A TLB miss just requires reloading the translation from the page table, which is relatively cheap. A page fault means the actual data has to be brought in from disk, which is far more expensive.",
+              "difficulty": "hard",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-vm-002",
+              "chapterId": "chapter-5",
+              "topicId": "virtual-memory-and-tlbs",
+              "question": "What is the main purpose of a page table?",
+              "choices": [
+                "To translate virtual addresses into physical addresses",
+                "To store the program's compiled machine code",
+                "To cache recently used ALU results",
+                "To schedule which process runs next on the CPU"
+              ],
+              "correctAnswer": "To translate virtual addresses into physical addresses",
+              "explanation": "The page table maps each virtual page a program uses to the physical page frame where it's actually stored in memory.",
+              "difficulty": "easy",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            },
+            {
+              "id": "q-vm-003",
+              "chapterId": "chapter-5",
+              "topicId": "virtual-memory-and-tlbs",
+              "question": "Besides letting programs use more memory than physically exists, what is another key benefit of virtual memory?",
+              "choices": [
+                "It protects programs from accessing each other's memory",
+                "It eliminates the need for a memory hierarchy entirely",
+                "It removes the need for cache memory",
+                "It guarantees zero page faults after the first access"
+              ],
+              "correctAnswer": "It protects programs from accessing each other's memory",
+              "explanation": "By giving each process its own virtual address space, the operating system can prevent one program from reading or corrupting another program's memory.",
+              "difficulty": "medium",
+              "sourceReference": "Unit 7 - Large and Fast: Exploiting Memory Hierarchy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
